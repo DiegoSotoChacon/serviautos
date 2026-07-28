@@ -1,0 +1,163 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top"
+     data-aos="fade-down">
+
+
+    <div class="container">
+
+
+        <a class="navbar-brand fw-bold" href="{% url 'index' %}#inicio">
+
+            <i class="bi bi-tools"></i>
+
+            AutoService
+
+        </a>
+
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+
+
+        <div class="collapse navbar-collapse" id="menu">
+
+
+            <ul class="navbar-nav ms-auto">
+
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index' %}#inicio">
+                        Inicio
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index' %}#nosotros">
+                        Quiénes Somos
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index' %}#servicios">
+                        Servicios
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index' %}#galeria">
+                        Galería
+                    </a>
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="{% url 'index' %}#ubicacion">
+
+                    Dónde Estamos
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index' %}#contacto">
+                        Contacto
+                    </a>
+                </li>
+                <li class="nav-item d-none">
+                <a href="{% url 'vercursosindex' %}"
+                class="btn btn-success">
+
+
+                <i class="bi"></i>
+
+                Nuestros Cursos
+
+
+                </a>
+                </li>
+<li class="nav-item dropdown ms-lg-3">
+
+    <a class="nav-link" href="#"
+       id="loginDropdown"
+       role="button"
+       data-bs-toggle="dropdown"
+       aria-expanded="false">
+
+        <i class="bi bi-person-circle fs-4"></i>
+
+    </a>
+
+    <div class="dropdown-menu dropdown-menu-end p-4 shadow border border-secondary rounded-4 bg-dark"
+     style="min-width:320px;">
+
+        <h6 class="text-center mb-3 fw-bold">
+            Iniciar sesión
+        </h6>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <input
+                    type="email"
+                    class="form-control"
+                    placeholder="Correo electrónico"
+                    name="email">
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="password"
+                    class="form-control"
+                    placeholder="Contraseña"
+                    name="password">
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100">
+
+                Iniciar sesión
+
+            </button>
+
+        </form>
+
+        <hr>
+
+        <div class="text-center">
+
+            <a href="{% url 'password_reset' %}"
+               class="text-decoration-none small d-block mb-2">
+
+                ¿Olvidaste tu contraseña?
+
+            </a>
+
+            
+
+        </div>
+
+    </div>
+
+</li>
+            </ul>
+
+
+        </div>
+
+
+    </div>
+
+
+</nav>

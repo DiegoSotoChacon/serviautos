@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Gestión de Cursos
+{% endblock %}
+
+{% block content %}
+{% include "website/components/lobby/navbar.html" %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+
+            <i class="bi bi-book"></i>
+
+            Gestión de Cursos
+
+        </h2>
+
+        <a href="{% url 'crearcursos' %}"
+           class="btn btn-success">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Nuevo Curso
+
+        </a>
+
+    </div>
+
+    <table class="table table-dark table-hover align-middle">
+
+        <thead>
+
+            <tr>
+
+                <th>Título</th>
+
+                <th>Descripción</th>
+
+                <th>Precio</th>
+
+                <th>Fecha creación</th>
+
+                <th class="text-center">Acciones</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for curso in cursos %}
+
+            <tr>
+
+                <td>{{ curso.titulo }}</td>
+
+                <td>{{ curso.descripcion|truncatechars:80 }}</td>
+
+                <td>{{ curso.precio }}</td>
+
+                <td>{{ curso.fecha_creacion|date:"d/m/Y" }}</td>
+
+                <td class="text-center">
+
+                    <a href="{% url 'administrarcursos' curso.id %}"
+                       class="btn btn-warning btn-sm">
+
+                        <i class="bi bi-folder2-open"></i> Administrar
+
+                    </a>
+
+                    <a href="{% url 'eliminarcursos' curso.id %}"
+                       class="btn btn-danger btn-sm">
+
+                        <i class="bi bi-trash"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4" class="text-center">
+
+                    No existen cursos registrados.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

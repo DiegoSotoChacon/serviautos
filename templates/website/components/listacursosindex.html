@@ -1,0 +1,280 @@
+<section id="cursos" class="cursos-section py-5">
+
+    <div class="container">
+
+
+        <div class="text-center mb-5">
+
+            <h2 class="text-white fw-bold">
+                Academia AutoService
+            </h2>
+
+            <p class="lead">
+            En Autoservice creemos que el conocimiento impulsa el progreso. Por eso, además de nuestros servicios mecánicos, ofrecemos cursos, capacitaciones y mantenciones, dirigidos a quienes desean aprender y tener nuevos conocimientos.
+
+Nuestros programas de capacitación integran teoría, videos educativos y práctica en un entorno de trabajo real, brindando a los participantes la oportunidad de adquirir conocimientos y experiencia en el uso de herramientas profesionales, mantenciones preventivas y correctivas, sistemas de frenos, diagnóstico computarizado y solución de fallas automotrices.
+
+Nuestro propósito es formar personas con conocimientos sólidos, promoviendo una mecánica responsable, segura y de calidad.
+            </p>           
+<p class="text-secondary">
+                Cursos disponibles
+            </p>
+
+        </div>
+
+
+
+        <div class="accordion" id="listaCursos">
+
+
+            {% for curso in cursos %}
+
+
+            <div class="accordion-item curso-item">
+
+
+                <h2 class="accordion-header">
+
+
+                    <button class="accordion-button collapsed curso-titulo"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#curso{{ curso.id }}">
+
+
+                        {{ curso.titulo }}
+
+
+                    </button>
+
+
+                </h2>
+
+
+
+
+                <div id="curso{{ curso.id }}"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#listaCursos">
+
+
+                    <div class="accordion-body curso-contenido">
+
+
+                        <p>
+
+                            {{ curso.descripcion|linebreaks }}
+
+                        </p>
+                        <p>
+
+                            ${{ curso.precio }}
+
+                        </p>
+
+
+                        <button class="btn btn-success btn-inscripcion"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalInscripcion"
+                                data-curso-id="{{ curso.id }}"
+                                data-curso-titulo="{{ curso.titulo }}">
+
+
+                            Inscribirse
+
+
+                        </button>
+
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% empty %}
+
+
+            <p class="text-center text-white">
+
+                No existen cursos disponibles.
+
+            </p>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+<!-- ===========================
+        MODAL BOOTSTRAP ÚNICO
+=========================== -->
+
+
+<div class="modal fade"
+     id="modalInscripcion"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered">
+
+
+        <div class="modal-content bg-dark text-white">
+
+
+
+            <div class="modal-header border-secondary">
+
+
+                <h5 class="modal-title">
+
+                    Inscripción
+
+                </h5>
+
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+
+                </button>
+
+
+            </div>
+
+
+
+
+
+            <form method="POST"
+                  action="{% url 'inscribirse' %}">
+
+
+                {% csrf_token %}
+
+
+                <div class="modal-body">
+
+
+
+                    <h4 id="tituloCursoModal"
+                        class="text-white mb-4">
+
+                    </h4>
+
+
+
+
+                    <input type="hidden"
+                           id="cursoId"
+                           name="curso">
+
+
+
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Nombre
+
+                        </label>
+
+
+
+                        <input type="text"
+                               name="nombre"
+                               class="form-control bg-black text-white border-secondary"
+                               required>
+
+
+                    </div>
+
+
+
+
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+
+                            Correo electrónico
+
+                        </label>
+
+
+
+                        <input type="email"
+                               name="correo"
+                               class="form-control bg-black text-white border-secondary"
+                               required>
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+                <div class="modal-footer border-secondary">
+
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+
+
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Continuar al pago
+
+                    </button>
+
+
+                </div>
+
+
+
+            </form>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

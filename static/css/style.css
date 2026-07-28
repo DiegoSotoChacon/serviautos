@@ -1,0 +1,284 @@
+/* GENERAL */
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+
+body{
+
+    background-color:#000 !important;
+
+    color:white;
+
+}
+
+
+
+/* TODAS LAS SECCIONES */
+
+section{
+
+    min-height:100vh;
+
+    background-color:#000 !important;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+
+
+
+/* TEXTOS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+    color:white;
+
+}
+
+
+
+p{
+
+    color:#ccc;
+
+}
+
+
+
+
+/* NAVBAR */
+
+.navbar{
+
+    background:#000 !important;
+
+}
+
+
+
+
+/* CARDS SERVICIOS */
+
+.card{
+
+    background:#111 !important;
+
+    color:white;
+
+    border:1px solid #222;
+
+}
+
+
+
+.card p{
+
+    color:#aaa;
+
+}
+
+
+
+/* IMAGENES GALERIA */
+
+img{
+
+    border-radius:10px;
+
+}
+
+/* Dropdown */
+.dropdown-menu{
+    background-color:#111;
+    color:#fff;
+    animation: fadeDown .2s ease;
+}
+
+/* Inputs */
+.dropdown-menu .form-control{
+    background-color:#222;
+    border:1px solid #444;
+    color:#fff;
+}
+
+.dropdown-menu .form-control::placeholder{
+    color:#aaa;
+}
+
+.dropdown-menu .form-control:focus{
+    background-color:#222;
+    color:#fff;
+    border-color:#0d6efd;
+    box-shadow:none;
+}
+
+/* Título */
+.dropdown-menu h6{
+    color:#fff;
+}
+
+/* Línea divisoria */
+.dropdown-menu hr{
+    border-color:#444;
+}
+
+/* Enlaces */
+.dropdown-menu a{
+    color:#bbb;
+}
+
+.dropdown-menu a:hover{
+    color:#fff;
+    text-decoration:none;
+}
+
+/* Animación */
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* CURSOS */
+
+.cursos-section{
+
+    background:#000;
+
+}
+
+
+
+.titulo-cursos{
+
+    color:white;
+    font-weight:700;
+
+}
+
+
+
+.subtitulo-cursos{
+
+    color:#888;
+
+}
+
+
+
+/* Accordion */
+
+.curso-item{
+
+    background:#000;
+    border:1px solid #333;
+    margin-bottom:12px;
+    border-radius:10px;
+    overflow:hidden;
+
+}
+
+
+
+.curso-titulo{
+
+    background:#000 !important;
+    color:white !important;
+    font-size:1.2rem;
+    font-weight:700;
+    box-shadow:none !important;
+
+}
+
+
+
+.curso-titulo:not(.collapsed){
+
+    background:#111 !important;
+    color:white !important;
+
+}
+
+
+
+.curso-titulo::after{
+
+    filter:invert(1);
+
+}
+
+
+
+.curso-contenido{
+
+    background:#000;
+    color:white;
+    border-top:1px solid #333;
+    padding:25px;
+
+}
+
+
+
+.curso-contenido p{
+
+    color:#ddd;
+    line-height:1.8;
+
+}
+
+
+/* boton inscripcion */
+
+.btn-success{
+
+    background:#198754;
+    border:none;
+    font-weight:bold;
+    padding:10px 30px;
+
+}
+
+
+
+.btn-success:hover{
+
+    background:#157347;
+
+}
+
+.galeriaSwiper{
+    padding:40px 0;
+}
+
+.galeriaSwiper .swiper-slide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.galeriaSwiper img{
+    width:100%;
+    max-height:450px;
+    object-fit:cover;
+    border-radius:15px;
+}
